@@ -29,6 +29,7 @@ const android=/Android/i.test(navigator.userAgent);
 if(android){
   const intent='intent://claude.ai/artifact/2hL47RZ3FG5eKSp2QWGFuJ#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url='+encodeURIComponent(web)+';end';
   document.getElementById('go').href=intent;
+  if(new URLSearchParams(location.search).get('app')==='1')location.href=intent;
 }
 }
 </script>

@@ -1,7 +1,7 @@
 {
   "name": "Skrzynka",
   "short_name": "Skrzynka",
-  "start_url": "./",
+  "start_url": "./?app=1",
   "scope": "./",
   "display": "browser",
   "background_color": "#0f2350",
