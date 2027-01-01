@@ -96,6 +96,7 @@
   </article>
 
   <h2>Books</h2>
+  <p class="tag" style="margin-bottom:16px">All four guides are free to read with Kindle+ (formerly Kindle Unlimited).</p>
   <div id="books"></div>
 <template data-sample="Unstick Your Head"><details class="sample"><summary>Read a sample: “Stuck Right Now? Read Only This Page”</summary>
 <p>You don&#x27;t need the whole book at the moment. You need about ninety seconds.</p>
@@ -199,7 +200,7 @@ for (const b of BOOKS) {
     btn.textContent = "Get it on Amazon Kindle";
   } else {
     btn = document.createElement("span"); btn.className="btn btn-soon";
-    btn.textContent = "Coming soon to Kindle";
+    btn.textContent = "On Amazon Kindle";
   }
   info.append(h,s,a);
   const sample = document.querySelector(`template[data-sample="${b.title}"]`);
