@@ -61,6 +61,9 @@
   a:focus-visible{outline:3px solid var(--primary-2);outline-offset:2px}
   footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13.5px}
   footer p{margin:6px 0}
+  .sample{margin:4px 0 12px;border-left:3px solid var(--primary-2);padding-left:12px;font-size:15.5px}
+  .sample summary{cursor:pointer;color:var(--primary);font-weight:600;padding:6px 0}
+  .sample ul{padding-left:20px;margin:8px 0}.sample li{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -94,6 +97,45 @@
 
   <h2>Books</h2>
   <div id="books"></div>
+<template data-sample="Unstick Your Head"><details class="sample"><summary>Read a sample: “Stuck Right Now? Read Only This Page”</summary>
+<p>You don&#x27;t need the whole book at the moment. You need about ninety seconds.</p>
+<ul>
+<li><b>Breathe out slowly, three times.</b> Make each out-breath longer than the in-breath. Don&#x27;t count anything if counting annoys you.</li>
+<li><b>Ask your body one question.</b> Am I hungry, thirsty, cold, or drowning in noise? If yes, fix that first. Water, a snack, a jumper, earplugs. The decision can wait two minutes.</li>
+<li><b>Ask whether it matters in a week.</b> If the honest answer is no, flip a coin and do what it says. Really.</li>
+<li><b>If it does matter, cut it down to two options.</b> Hide or close everything else.</li>
+<li><b>Do one physical movement toward one of them.</b> Stand up. Open the file. Pick up the phone. You aren&#x27;t deciding the whole thing. You&#x27;re just moving your hand.</li>
+</ul>
+<p>That&#x27;s it. When you&#x27;re unstuck, come back for the rest.</p>
+    </details></template>
+<template data-sample="An Anchor in the Noise"><details class="sample"><summary>Read a sample: “Read This Page First If You&#x27;re Panicking Right Now”</summary>
+<p>Skip the rest of the book for now. Just this page.</p>
+<ul>
+<li><b>Push your feet into the floor.</b> As hard as you can, for ten seconds. Then let go. Do it again.</li>
+<li><b>Find something cold.</b> A can from the fridge, a cold tap, a window pane. Hold it under your eyes and across the bridge of your nose for half a minute.</li>
+<li><b>Name what you see, out loud or in your head.</b> One plain word for each thing. Gray door. Blue mug. Wooden chair. Somebody&#x27;s umbrella.</li>
+<li><b>Breathe out for longer than you breathe in.</b> Don&#x27;t count anything. Just make the out-breath slow, like a sigh you&#x27;re not embarrassed about.</li>
+</ul>
+<p>The wave peaks and then it drops. It always drops. You don&#x27;t have to make it go away. You only have to get to the other side of it.</p>
+<p>When it&#x27;s over, come back and read the rest.</p>
+    </details></template>
+<template data-sample="One Chapter at a Time"><details class="sample"><summary>Read a sample: “Can&#x27;t Focus on This Page? Start Here”</summary>
+<p>You don&#x27;t have to read this whole book either. That would be a bit ironic.</p>
+<p>Read the next paragraph and then stop. Seriously. Close the book after it if you want.</p>
+<p>The reason most of us stop reading isn&#x27;t that we stopped liking books. It&#x27;s that books got too big compared to the attention we have left at the end of the day. So the fix isn&#x27;t more willpower. It&#x27;s making the book smaller.</p>
+<p>One chapter. Or ten pages. Or a single page if that&#x27;s what today allows. Same time every day if you can. Stop while you still want to keep going.</p>
+<p>That&#x27;s the whole method. The rest of this book explains why it works, and what to do when it doesn&#x27;t.</p>
+    </details></template>
+<template data-sample="Say It Out Loud"><details class="sample"><summary>Read a sample: “Your Voice Just Froze? Read This First”</summary>
+<p>You have a call to make, or a question to ask, or a sentence in another language stuck halfway out of your mouth.</p>
+<ul>
+<li><b>Breathe out slowly.</b> Longer out than in. Once or twice.</li>
+<li><b>Say, quietly, “I’m excited.”</b> Not “calm down.” There&#x27;s a reason for this in Chapter 2. It sounds silly. Do it anyway.</li>
+<li><b>Have your first line ready.</b> Not the whole conversation. Just the first sentence. Write it down if you can.</li>
+<li><b>Say that one line.</b> Imperfectly is fine. Too quiet is fine. With a mistake is fine.</li>
+</ul>
+<p>The first sentence is the hardest. After it, the conversation usually carries you.</p>
+    </details></template>
   <a class="btn btn-ghost" href="https://www.amazon.com/author/hieronimtyszko">All books on Amazon</a>
 
   <h2>Free apps</h2>
@@ -159,7 +201,10 @@ for (const b of BOOKS) {
     btn = document.createElement("span"); btn.className="btn btn-soon";
     btn.textContent = "Coming soon to Kindle";
   }
-  info.append(h,s,a,btn);
+  info.append(h,s,a);
+  const sample = document.querySelector(`template[data-sample="${b.title}"]`);
+  if (sample) info.append(sample.content.cloneNode(true));
+  info.append(btn);
   el.append(cover,info);
   box.append(el);
 }
